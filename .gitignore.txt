@@ -1,0 +1,19 @@
+# IntelliJ IDEA
+.idea/
+
+# Eclipse
+.metadata/
+.settings/
+.classpath
+.project
+
+# Maven build output
+**/target/
+
+# Logs
+*.log
+
+# Environment and secret files
+.env
+*.env
+application-local.properties
