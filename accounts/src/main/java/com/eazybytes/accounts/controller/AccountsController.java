@@ -3,6 +3,7 @@ import org.springframework.http.HttpStatus;
 /*Instead of autowiring iam using AllArgsConstructor which creates a constructor of all the instance variables and initialize beans */
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -16,19 +17,21 @@ import com.eazybytes.accounts.dto.CustomerDto;
 import com.eazybytes.accounts.dto.ResponseDto;
 import com.eazybytes.accounts.service.IAccountsService;
 
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.Pattern;
 import lombok.AllArgsConstructor;
 
 
 @RestController
 @AllArgsConstructor
 @RequestMapping(path="/api", produces={MediaType.APPLICATION_JSON_VALUE})
-
+@Validated
 public class AccountsController {
 	
 	private IAccountsService accountService;
 	
 	@PostMapping("/create")
-	public ResponseEntity<ResponseDto> createAccount(@RequestBody CustomerDto customerDto){
+	public ResponseEntity<ResponseDto> createAccount(@Valid @RequestBody CustomerDto customerDto){
 		accountService.createAccount(customerDto);
 		return ResponseEntity
 				.status(HttpStatus.CREATED)
@@ -37,14 +40,16 @@ public class AccountsController {
 		
 	}
 	@GetMapping("/fetch")
-	public ResponseEntity<CustomerDto> fetchAccountDetail(@RequestParam String mobileNumber){
+	public ResponseEntity<CustomerDto> fetchAccountDetail(@RequestParam 
+			@Pattern(regexp="(^$|[0-9]{10})",message="mobile number must be 10 digits")
+			String mobileNumber){
 		CustomerDto customerDto=accountService.fetchAccount(mobileNumber);
 		return ResponseEntity.status(HttpStatus.OK).body(customerDto);
 		
 		
 	}
 	@PostMapping("/update")
-	public ResponseEntity<ResponseDto> updateAccountDetails(@RequestBody CustomerDto customerDto){
+	public ResponseEntity<ResponseDto> updateAccountDetails(@Valid @RequestBody CustomerDto customerDto){
 		boolean isUpdated=accountService.updateAccount(customerDto);
 		if(isUpdated) {
 			return  ResponseEntity
@@ -64,7 +69,9 @@ public class AccountsController {
 		
 	}
 	@DeleteMapping("/delete")
-	public ResponseEntity<ResponseDto> DeleteAccount(@RequestParam String mobileNumber){
+	public ResponseEntity<ResponseDto> DeleteAccount(@RequestParam 
+			@Pattern(regexp="(^$|[0-9]{10})",message="mobile number must be 10 digits")
+			String mobileNumber){
 		boolean isDeleted=accountService.deleteAccount(mobileNumber);
 		if(isDeleted) {
             return ResponseEntity
