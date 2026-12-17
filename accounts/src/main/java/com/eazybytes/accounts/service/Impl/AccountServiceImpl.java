@@ -36,8 +36,8 @@ public class AccountServiceImpl implements IAccountsService {
 		}
 				
 		
-		customer.setCreatedAt(LocalDateTime.now());
-		customer.setCreatedBy("Anonymous");
+		//customer.setCreatedAt(LocalDateTime.now());
+		//customer.setCreatedBy("Anonymous");
 		Customer SavedCustomer=customerRepo.save(customer);
 	    accountsRepo.save(CreateNewAccount(SavedCustomer));
 		
@@ -50,8 +50,8 @@ public class AccountServiceImpl implements IAccountsService {
 		newAccount.setAccountNumber(randomAccNumber);
 		newAccount.setAccountType(AccountsConstants.SAVINGS);
 		newAccount.setBranchAddress(AccountsConstants.ADDRESS);
-		newAccount.setCreatedAt(LocalDateTime.now());
-		newAccount.setCreatedBy("Anonymous");
+		//newAccount.setCreatedAt(LocalDateTime.now());
+		//newAccount.setCreatedBy("Anonymous");
 		return newAccount;
 		
 	}
