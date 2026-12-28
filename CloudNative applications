@@ -5,4 +5,32 @@ and services.These applications are built and optmized to run in cloud environme
 cloud native technologies enpower organizations to build and run scalable applications in modern dynamic envronments such as public,private,abd hybrid clouds Contaners servces meshes,microservices,immutable infrastructure,declarative APIs exemplify the 
 approach
 Those technques enable loosely coupled systems that are resilient,manageable and observable.Combined with robust automation,they allow engineers to make high impact changes frequently and predictably with mnimal tol.
+3)Imp characteristics of cloud-native applications
+1)Microservices
+Often built using a micrservces architecture,where the applications is broken down into smaller,loosely coupled services that can be developed,deployed, and scaled independently.
+2)containers
+Typically pacakged and deployed using containers,such as docker containers containers provide a lightweight and consostent environment for running applications making them highly portable across diff cloud platforms and infrastructure
+3)scalability and elasticity
+They can scale automatically scale up or down based on demand, thanks to cloud native orchestration platforms like kubernetes
+4)DevOps Practices
+Embrace DevOps principles, promoting collaboration between development and operations teams. 
+They often incorporate continuous integration, continuous delivery, and automated deployment pipelines to streamline the software development and deployment processes.
+embracing all these DevOps principles.
+applications
+5)Resilience & Fault Tolerance
+Designed to be resilient in the face of failures.
+They utilize techniques such as distributed architecture, load balancing, and automated Failure recovery to ensure high availability and fault tolerance.
+mtally, creased
+6)Cloud-Native Services
+Take advantage of cloud-native services provided by the cloud platform, such as managed databases, messaging queues, 
+caching systems, and identity services. This allows developers to focus more on application logic and less on managing infrastructure components.
+It Principles of Cloud Native: 12 Factors & Beyond
+How to get succeeded in building Cloud Native Apps & what are the guiding principles that can be considered for the same?
+The engineering team at Heroku cloud platform introduced the 12-Factor methodology, a set of development principles aimed at guiding the
+design and construction of cloud-native applications. These principles are the result of their expertise and provide valuable insights 
+for building web applications with specific characteristics:
+1) Cloud Platform Deployment: Applications designed to be seamlessly deployed on various cloud platforms.
+2) Scalability as a Core Attribute: Architectures that inherently support scalability.
+3) System Portability: Applications that can run across differen…
+
 
