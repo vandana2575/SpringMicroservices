@@ -1,0 +1,8 @@
+1)What are cloud native applications?
+cloud-native application are the software applications designed specially to levarage cloud computing principles and take full advantage of cloud-natve technologies
+and services.These applications are built and optmized to run in cloud environments,utilizing the scalability, elasticity, and flexibility offered by the cloud.
+2)The cloud natve computng foundation definition
+cloud native technologies enpower organizations to build and run scalable applications in modern dynamic envronments such as public,private,abd hybrid clouds Contaners servces meshes,microservices,immutable infrastructure,declarative APIs exemplify the 
+approach
+Those technques enable loosely coupled systems that are resilient,manageable and observable.Combined with robust automation,they allow engineers to make high impact changes frequently and predictably with mnimal tol.
+
