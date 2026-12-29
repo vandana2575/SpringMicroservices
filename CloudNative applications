@@ -48,6 +48,44 @@ for building web applications with specific characteristics:
 14.Telemetry
 07.Disposability
 15.Authentication & authorization
+--->How configurations work in springboot?
+By default, Spring Boot look for the configurations or properties inside application.properties/yaml present in the classpath location. 
+But we can have other property files as well and make SpringBoot to read From them.
+Spring Boot uses a very particular order that is designed to allow sensible overriding of values. 
+Properties are considered in the following order (with values from lower items overriding earlier ones):
+Properties present inside files like application.properties
+OS Environmental variables
+Java System properties (System.getProperties())
+JNDI attributes from java:comp/env
+ServletContext init parameters
+ServletConfig init parameters
+Command line arguments
+Spring Boot lets you externalize your configuration so that you can work with the same application code in different environments. 
+You can use a variety of external configuration sources, include Java properties files, YAML Files, environment variables, and command-line arguments.
+--->hOW TO READ PROPERTIES IN SPRINGBOOT APPS
+in springboot there are multiple ways to reading properties.below
+1)using @value
+You can use the @Value annotation to directly inject property values into your beans. 
+This approach is suitable for injecting individual properties into specific fields.For
+example:
+@Value("${property.name}") private String propertyValue;
+2)using environment interface
+The Environment interface provides methods to access properties from the application's environment. You can autowire the Environment bean and use its methods to retrieve property values. 
+This approach is more flexible and allows accessing properties programmatically. For example:
+@Autowired
+private Environment environment;
+public void getProperty() {
+}
+String propertyValue =
+environment.getProperty("property.name");
+3)using @configurationProperties
+The @Configuration Properties annotation enables binding of entire groups of properties to a bean. You define a configuration class with annotated fields 
+matching the properties, and Spring Boot automatically maps the properties to the corresponding Fields.
+@Configuration Properties("prefix") public class MyConfig { private String property;
+// getters and setters }
+");
+
+
 
 
 
