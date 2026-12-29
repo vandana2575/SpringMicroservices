@@ -32,5 +32,22 @@ for building web applications with specific characteristics:
 1) Cloud Platform Deployment: Applications designed to be seamlessly deployed on various cloud platforms.
 2) Scalability as a Core Attribute: Architectures that inherently support scalability.
 3) System Portability: Applications that can run across differen…
+4)enabling continous deployment and agility
+15-Factor methodology
+01.One codebase, one application
+09.Environment parity
+02.API first
+10.Administrative processes
+03 Dependency management
+11.Port binding
+04.Design, build, release, run
+12.Stateless processes
+05.Configuration, credentials & code
+13.Concurrency
+06.Logs
+14.Telemetry
+07.Disposability
+15.Authentication & authorization
+
 
 
